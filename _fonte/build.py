@@ -321,11 +321,6 @@ def pagina_inicial():
         <article class="mod"><span class="ic">{ico("i-familia")}</span><h3>Orientação à família e ao cuidador formal</h3><p>Acompanhamento de quem cuida: comunicação, rotina, segurança e registro diário com o Diário da Pessoa Idosa.</p><a class="more" href="/diario/">Conhecer o diário</a></article>
         <article class="mod"><span class="ic">{ico("i-terapeutas")}</span><h3>Supervisão e materiais para profissionais</h3><p>Para terapeutas ocupacionais recém-formados ou chegando na gerontologia: supervisão, materiais autorais e conteúdos.</p><a class="more" href="/profissionais/">Ver materiais</a></article>
       </div>
-      <div class="where" id="bairros">
-        <h3>Onde atendo em Recife</h3>
-        <ul class="chips">{chips}</ul>
-        <p>Mora em outro bairro? <a href="{bairro}" target="_blank" rel="noopener" style="color:var(--laranja-escuro);font-weight:500">Me pergunte no WhatsApp</a>.</p>
-      </div>
     </div>
   </section>
 
@@ -436,6 +431,17 @@ def pagina_inicial():
         <h2>Cuidar da autonomia também é cuidar de quem você ama.</h2>
         <p>Me conte o que está acontecendo em casa. Respondo pelo WhatsApp e explico como a terapia ocupacional pode ajudar seu familiar e quem cuida dele.</p>
         <a class="btn" href="{ZAP}" target="_blank" rel="noopener">Contar o que está acontecendo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONDE ATENDO -->
+  <section class="band" style="padding-top:0" id="bairros">
+    <div class="wrap">
+      <div class="where" style="margin-top:0">
+        <h3>Onde atendo em Recife</h3>
+        <ul class="chips">{chips}</ul>
+        <p>Mora em outro bairro? <a href="{bairro}" target="_blank" rel="noopener" style="color:var(--laranja-escuro);font-weight:500">Me pergunte no WhatsApp</a>.</p>
       </div>
     </div>
   </section>
