@@ -33,36 +33,34 @@
   }).catch(function(){});
 })();
 
-/* Dúvidas: os balões aparecem conforme a pessoa rola, com "digitando..." antes das respostas */
+/* Dúvidas: a conversa começa curta e vai crescendo, uma mensagem de cada vez,
+   quando o quadro aparece na tela. Se a pessoa já passou da conversa, mostra tudo de uma vez. */
 (function(){
   var chat=document.querySelector('.chat');if(!chat)return;
   if(!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var msgs=[].slice.call(chat.querySelectorAll('.msg'));if(!msgs.length)return;
   chat.classList.add('anim');
-  var msgs=[].slice.call(chat.querySelectorAll('.msg'));
-  msgs.forEach(function(m){
-    if(m.classList.contains('a')){var t=document.createElement('div');t.className='typing';t.setAttribute('aria-hidden','true');t.innerHTML='<small>Joyce está digitando</small><span class="dots"><i></i><i></i><i></i></span>';m.parentNode.insertBefore(t,m);m._t=t}
-  });
-  var gen=0,queue=Promise.resolve();
-  function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
-  function reveal(m){
-    if(m._q===gen)return;m._q=gen;var g=gen;
-    queue=queue.then(function(){
-      if(g!==gen)return;
-      if(m._t){m._t.classList.add('on');return wait(1300).then(function(){m._t.classList.remove('on');if(g===gen)m.classList.add('show');return wait(500)})}
-      m.classList.add('show');return wait(700);
-    });
+  var typing=document.createElement('div');typing.className='typing';typing.setAttribute('aria-hidden','true');
+  typing.innerHTML='<small>Joyce está digitando</small><span class="dots"><i></i><i></i><i></i></span>';
+  msgs[0].parentNode.insertBefore(typing,msgs[0]);
+  var i=0,started=false;
+  function passou(){return chat.getBoundingClientRect().bottom<0}
+  function tudo(){typing.classList.remove('on');msgs.forEach(function(m){m.classList.add('show')});i=msgs.length}
+  function proxima(){
+    if(i>=msgs.length){typing.classList.remove('on');return}
+    if(passou()){tudo();return}
+    var m=msgs[i];
+    if(m.classList.contains('a')){
+      m.parentNode.insertBefore(typing,m);typing.classList.add('on');
+      setTimeout(function(){typing.classList.remove('on');m.classList.add('show');i++;setTimeout(proxima,700)},900);
+    }else{m.classList.add('show');i++;setTimeout(proxima,600)}
   }
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){if(e.isIntersecting){var i=msgs.indexOf(e.target);for(var k=0;k<=i;k++)reveal(msgs[k])}});
-  },{rootMargin:'0px 0px -25% 0px',threshold:0});
-  msgs.forEach(function(m){io.observe(m)});
-  /* quando a conversa sai totalmente da tela, ela recomeça na próxima vez que a pessoa voltar */
-  new IntersectionObserver(function(es){
-    es.forEach(function(e){if(!e.isIntersecting){gen++;queue=Promise.resolve();msgs.forEach(function(m){m.classList.remove('show');m._q=-1;if(m._t)m._t.classList.remove('on')});msgs.forEach(function(m){io.unobserve(m);io.observe(m)})}});
-  },{threshold:0}).observe(chat);
-  /* se a página for aberta direto no fim, mostra tudo */
+  new IntersectionObserver(function(es,obs){
+    es.forEach(function(e){if(e.isIntersecting&&!started){started=true;obs.disconnect();proxima()}});
+  },{rootMargin:'0px 0px -20% 0px'}).observe(chat);
+  window.addEventListener('scroll',function(){if(started&&i<msgs.length&&passou())tudo()},{passive:true});
 })();
-
 
 /* A ficha só abre com a senha: o link está criptografado (AES-GCM, chave derivada da senha com PBKDF2). */
 (function(){
