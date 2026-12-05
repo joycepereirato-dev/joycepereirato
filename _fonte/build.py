@@ -19,7 +19,7 @@ ZAP = 'https://wa.link/lsv568'
 ZAP_PRO = 'https://wa.link/hanb0s'
 ZAP_NUM = 'https://wa.me/5581996695830?text='
 INSTA = 'https://www.instagram.com/joycepereirato/'
-VERSAO = '3'
+VERSAO = '4'
 BAIRROS = ['Boa Viagem', 'Casa Amarela', 'Casa Forte', 'Parnamirim', 'Rosarinho', 'Encruzilhada',
            'Torre', 'Campo Grande', 'Imbiribeira', 'Afogados', 'Jardim São Paulo', 'Lagoa do Araçá']
 
