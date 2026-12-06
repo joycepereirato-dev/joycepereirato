@@ -232,7 +232,7 @@ FAQ = [
     ('Você atende pessoas com Parkinson?',
      'Atendo, sim. Na doença de Parkinson, o foco é manter as atividades do dia a dia com segurança: adaptar tarefas e o ambiente, prevenir quedas e orientar quem cuida.'),
     ('Você atende em casa? E quanto tempo dura cada sessão?',
-     'Atendo na casa da pessoa idosa, em bairros como Boa Viagem, Casa Forte, Torre e Encruzilhada. Cada sessão dura de 45 minutos a 1 hora, em horário combinado com a família. Me chama no WhatsApp para confirmarmos o seu bairro.'),
+     'Atendo na casa da pessoa idosa, nos bairros de ' + ', '.join(BAIRROS[:-1]) + ' e ' + BAIRROS[-1] + '. Cada sessão dura de 45 minutos a 1 hora, em horário combinado com a família. Mora em outro bairro? Me chama no WhatsApp para confirmarmos.'),
     ('Quantas sessões por semana? E por quanto tempo?',
      'Depende dos objetivos de cada pessoa. A frequência é definida depois da avaliação, no plano de cuidado, e revista com a família ao longo do acompanhamento.'),
     ('Eu e a cuidadora do meu pai podemos participar?',
