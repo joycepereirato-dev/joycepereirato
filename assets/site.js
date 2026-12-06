@@ -128,3 +128,22 @@
     });
   });
 })();
+
+/* Carrossel de materiais: passa sozinho, com setas e pontos */
+(function(){
+  var c=document.querySelector('.carrossel');if(!c)return;
+  var tr=c.querySelector('.trilho'),sl=[].slice.call(c.querySelectorAll('.slide')),pt=[].slice.call(c.querySelectorAll('.pontos button'));
+  var i=0,t=null,reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ir(n){i=(n+sl.length)%sl.length;tr.scrollTo({left:sl[i].offsetLeft,behavior:reduz?'auto':'smooth'});marca()}
+  function marca(){pt.forEach(function(b,k){if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+  function play(){if(reduz)return;parar();t=setInterval(function(){ir(i+1)},4500)}
+  function parar(){if(t)clearInterval(t);t=null}
+  c.querySelector('.ant').addEventListener('click',function(){ir(i-1);play()});
+  c.querySelector('.prox').addEventListener('click',function(){ir(i+1);play()});
+  pt.forEach(function(b,k){b.addEventListener('click',function(){ir(k);play()})});
+  var sc;tr.addEventListener('scroll',function(){clearTimeout(sc);sc=setTimeout(function(){var n=Math.round(tr.scrollLeft/tr.clientWidth);if(n!==i){i=n;marca()}},80)},{passive:true});
+  c.addEventListener('mouseenter',parar);c.addEventListener('mouseleave',play);
+  tr.addEventListener('touchstart',parar,{passive:true});tr.addEventListener('touchend',function(){setTimeout(play,3000)},{passive:true});
+  document.addEventListener('visibilitychange',function(){document.hidden?parar():play()});
+  marca();play();
+})();
