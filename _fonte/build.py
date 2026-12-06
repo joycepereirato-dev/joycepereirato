@@ -19,7 +19,8 @@ ZAP = 'https://wa.link/lsv568'
 ZAP_PRO = 'https://wa.link/hanb0s'
 ZAP_NUM = 'https://wa.me/5581996695830?text='
 INSTA = 'https://www.instagram.com/joycepereirato/'
-VERSAO = '5'
+VERSAO = '6'
+CHECKOUT_PROPAGANDAS = 'https://pay.hotmart.com/N107954125K?off=ylgf9ln5&hotfeature=51'
 BAIRROS = ['Boa Viagem', 'Casa Amarela', 'Casa Forte', 'Parnamirim', 'Rosarinho', 'Encruzilhada',
            'Torre', 'Campo Grande', 'Imbiribeira', 'Afogados', 'Jardim São Paulo', 'Lagoa do Araçá']
 
@@ -106,7 +107,7 @@ def head(titulo, descricao, caminho, ld=None, tipo='website'):
 
 
 MENU = [('/#sinais', 'Sinais'), ('/#atendimento', 'Atendimento'), ('/#como-funciona', 'Como funciona'),
-        ('/#sobre', 'Sobre'), ('/#duvidas', 'Dúvidas'), ('/conteudos/', 'Conteúdos')]
+        ('/#sobre', 'Sobre'), ('/#duvidas', 'Dúvidas'), ('/materiais/', 'Materiais'), ('/conteudos/', 'Conteúdos')]
 
 
 def nav(atual=''):
@@ -150,6 +151,7 @@ def rodape():
       <h2>No site</h2>
       <ul>
         <li><a href="/paciente/">Já sou paciente</a></li>
+        <li><a href="/materiais/">Materiais de estimulação</a></li>
         <li><a href="/profissionais/">Para profissionais</a></li>
         <li><a href="/conteudos/">Conteúdos</a></li>
         <li><a href="/diario/">Diário da Pessoa Idosa</a></li>
@@ -340,6 +342,21 @@ def pagina_inicial():
     </div>
   </section>
 
+  <!-- MATERIAL EM DESTAQUE -->
+  <section class="band" style="padding-top:0" id="material">
+    <div class="wrap">
+      <a class="promo" href="/materiais/" style="text-decoration:none;color:inherit">
+        <img src="/assets/propagandas-antigas-capa.jpg" alt="Guia e jogo de cartas Propagandas antigas" width="220" height="220" loading="lazy">
+        <div class="t">
+          <span class="eyebrow" style="margin:0">Material de estimulação · Lançamento</span>
+          <h3>Propagandas antigas para lembrar e estimular conversas significativas</h3>
+          <p>25 propagandas antigas, guia prático e jogo de cartas para estimular a memória e a conversa com a pessoa idosa, em casa ou nas sessões.</p>
+        </div>
+        <span class="btn">Conhecer o material</span>
+      </a>
+    </div>
+  </section>
+
   <!-- PROCESSO -->
   <section class="band rose" id="como-funciona">
     <div class="wrap">
@@ -504,7 +521,6 @@ def pagina_paciente():
 
 # ---------------------------------------------------------------- profissionais
 def pagina_profissionais():
-    espera = zap_txt('Oi, Joyce! Quero entrar na lista de espera do material Propagandas antigas.')
     corpo = f'''
 <main class="page" id="profissionais">
   <div class="wrap">
@@ -528,7 +544,7 @@ def pagina_profissionais():
         <span class="tag">Material autoral</span>
         <h3>Propagandas antigas para lembrar e estimular conversas significativas</h3>
         <p>Guia e baralho com propagandas antigas para trabalhar memória episódica e semântica, histórias de vida e interação.</p>
-        <div class="actions"><a class="btn dark" href="{espera}" target="_blank" rel="noopener">Entrar na lista de espera</a></div>
+        <div class="actions"><a class="btn dark" href="/materiais/">Conhecer o material</a></div>
       </article>
       <article class="card">
         <svg class="ico" aria-hidden="true"><use href="#i-maos"/></svg>
@@ -657,8 +673,77 @@ def pagina_artigo(a):
     salvar(caminho, html)
 
 
+# ---------------------------------------------------------------- materiais de estimulação
+KIT = ['25 propagandas antigas, uma por página, em formato A5',
+       'Guia "Como usar" com o passo a passo da sessão',
+       'Perguntas-guia por tipo de memória: reconhecimento, semântica, episódica e emoções',
+       'Orientações para adaptar o material ao nível de cada pessoa',
+       'Orientações para envolver a família e o cuidador',
+       'Cuidados éticos na condução das conversas',
+       'Sumário clicável por tema: alimentos, higiene, casa, saúde, comunicação e TV',
+       'Arquivo PDF com download imediato',
+       '<b style="color:var(--laranja-escuro);font-weight:500">Bônus:</b> jogo de cartas da memória']
+
+
+def pagina_materiais():
+    itens = ''.join(f'<li>{k}</li>' for k in KIT)
+    produto = {"@context": "https://schema.org", "@type": "Product",
+               "name": "Propagandas antigas para lembrar e estimular conversas significativas",
+               "description": "Material digital com 25 propagandas antigas, guia prático e jogo de cartas para estimular memória e interação com pessoas idosas.",
+               "image": SITE + '/assets/propagandas-antigas-capa.jpg',
+               "brand": {"@type": "Person", "name": "Joyce Pereira"},
+               "offers": {"@type": "Offer", "price": "17.89", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": CHECKOUT_PROPAGANDAS}}
+    corpo = f"""
+<main class="page" id="materiais">
+  <div class="wrap">
+    <a class="back" href="/" data-back>← Voltar</a>
+    <div class="page-hero" style="margin-bottom:32px">
+      <span class="eyebrow">Materiais de estimulação</span>
+      <h1>Materiais para estimular a memória e a conversa</h1>
+      <p class="lead">Recursos autorais para usar com pessoas idosas em casa ou nas sessões. Feitos para terapeutas ocupacionais, famílias e cuidadores.</p>
+    </div>
+
+    <section class="prod" aria-labelledby="p1">
+      <img src="/assets/propagandas-antigas-capa.jpg" alt="Guia Propagandas antigas e cartas do jogo da memória" width="800" height="800">
+      <div class="txt">
+        <span class="tag" style="font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--laranja-escuro)">PDF + jogo de cartas · Lançamento</span>
+        <h2 id="p1">Propagandas antigas para lembrar e estimular conversas significativas</h2>
+        <p>Propagandas de produtos que fizeram parte da vida de muita gente viram ponto de partida para lembrar histórias, reconhecer marcas e conversar. Um material simples de usar, impresso ou na tela, com um guia que mostra como conduzir cada encontro.</p>
+        <div class="pill-row"><span>Memória episódica</span><span>Memória semântica</span><span>Interação</span><span>Comunicação</span></div>
+        <div class="price"><s>R$ 39,90</s><b>R$ 17,89</b><span>Valor promocional de lançamento · pagamento único</span></div>
+        <a class="btn" href="{CHECKOUT_PROPAGANDAS}" target="_blank" rel="noopener">Quero o material</a>
+        <span class="safe">Compra segura pela Hotmart. O download é liberado assim que o pagamento é confirmado.</span>
+      </div>
+    </section>
+
+    <div class="kit">
+      <div class="dbox"><h3>O que vem no kit</h3><ul>{itens}</ul></div>
+      <figure><img src="/assets/propagandas-antigas-baralho.jpg" alt="Cartas do jogo da memória com propagandas antigas" width="1200" height="800" loading="lazy"><figcaption>Bônus: jogo de cartas da memória</figcaption></figure>
+    </div>
+
+    <div class="diario-grid" style="margin-top:28px">
+      <div class="dbox"><h3>Para terapeutas ocupacionais</h3><p>Um recurso pronto para sessões de reminiscência e estimulação cognitiva, com perguntas-guia organizadas por tipo de memória.</p></div>
+      <div class="dbox"><h3>Para famílias e cuidadores</h3><p>Um jeito leve de puxar conversa, relembrar histórias e passar um tempo de qualidade com a pessoa idosa, seguindo o passo a passo do guia.</p></div>
+      <div class="dbox"><h3>Feito por uma especialista</h3><p>Criado por Joyce Pereira, terapeuta ocupacional especialista em Gerontologia pela UNICAP, a partir da prática com pessoas idosas e suas famílias.</p></div>
+    </div>
+
+    <div class="diario-cta">
+      <a class="btn" href="{CHECKOUT_PROPAGANDAS}" target="_blank" rel="noopener">Garantir o material por R$ 17,89</a>
+      <span class="muted small">Dúvidas sobre o material? <a href="{zap_txt('Oi, Joyce! Tenho uma dúvida sobre o material Propagandas antigas.')}" target="_blank" rel="noopener" style="color:var(--laranja-escuro)">Fale comigo no WhatsApp</a>.</span>
+    </div>
+
+    <p class="muted small" style="text-align:center;margin-top:36px">Novos materiais de estimulação em breve. <a href="{INSTA}" target="_blank" rel="noopener" style="color:var(--laranja-escuro)">Acompanhe no Instagram</a>.</p>
+  </div>
+</main>
+"""
+    html = head('Materiais de estimulação cognitiva para idosos | Joyce Pereira TO',
+                'Propagandas antigas para lembrar e estimular conversas: 25 propagandas, guia prático e jogo de cartas para estimular memória e interação com pessoas idosas. Material de Joyce Pereira, terapeuta ocupacional.',
+                '/materiais/', [produto]) + nav('/materiais/') + corpo + fim()
+    salvar('/materiais/', html)
+
+
 def sitemap():
-    urls = ['/', '/conteudos/'] + [f'/conteudos/{a["slug"]}/' for a in ARTIGOS] + ['/diario/', '/profissionais/', '/paciente/']
+    urls = ['/', '/conteudos/'] + [f'/conteudos/{a["slug"]}/' for a in ARTIGOS] + ['/materiais/', '/diario/', '/profissionais/', '/paciente/']
     corpo = ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in urls)
     with open(os.path.join(RAIZ, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{corpo}</urlset>\n')
@@ -679,6 +764,7 @@ if __name__ == '__main__':
     pagina_profissionais()
     pagina_diario()
     pagina_conteudos()
+    pagina_materiais()
     for art in ARTIGOS:
         pagina_artigo(art)
     sitemap()

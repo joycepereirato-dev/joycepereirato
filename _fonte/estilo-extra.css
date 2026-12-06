@@ -96,3 +96,34 @@ footer small{font-size:13px}
 .chat.anim .msg.show{animation:msgIn .4s ease}
 @keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .msg p a{color:var(--laranja-escuro);font-weight:500}
+
+/* materiais de estimulação */
+.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;background:var(--branco);border:1px solid var(--linha);border-radius:24px;padding:36px}
+.prod img{width:100%;height:auto;border-radius:16px;display:block;background:var(--cinza-claro)}
+.prod .txt{display:grid;gap:14px;justify-items:start}
+.prod h2{font-size:clamp(24px,3vw,32px);line-height:1.2}
+.prod p{color:var(--texto);font-size:16px}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
+.price s{color:var(--texto);font-size:16px}
+.price b{font-size:34px;font-weight:500;color:var(--laranja-escuro);line-height:1}
+.price span{font-size:13px;color:var(--texto);flex-basis:100%}
+.safe{font-size:13px;color:var(--texto)}
+.kit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;margin-top:28px;align-items:start}
+.kit .dbox ul{columns:1}
+.kit figure{margin:0;display:grid;gap:8px}
+.kit figure img{width:100%;height:auto;border-radius:16px;display:block}
+.kit figcaption{font-size:14px;color:var(--texto);text-align:center}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill-row span{font-size:13px;padding:5px 12px;border-radius:99px;background:var(--rosa-claro);color:var(--tinta)}
+.promo{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:28px;align-items:center;background:var(--branco);border:1px solid var(--linha);border-radius:24px;padding:22px 30px 22px 22px}
+.promo img{width:100%;height:auto;border-radius:14px;display:block}
+.promo .t{display:grid;gap:8px}
+.promo h3{font-size:20px}
+.promo p{color:var(--texto);font-size:15px}
+@media (max-width:1180px){.menu{display:none}.navlink{display:none}.nav2 .brand{margin-right:auto}}
+@media (max-width:960px){
+  .prod,.kit{grid-template-columns:minmax(0,1fr)}
+  .prod{padding:22px;gap:24px}
+  .promo{grid-template-columns:minmax(0,1fr);padding:18px;gap:16px;text-align:left}
+  .promo img{max-width:320px}
+}
