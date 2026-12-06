@@ -19,7 +19,8 @@ ZAP = 'https://wa.link/lsv568'
 ZAP_PRO = 'https://wa.link/hanb0s'
 ZAP_NUM = 'https://wa.me/5581996695830?text='
 INSTA = 'https://www.instagram.com/joycepereirato/'
-VERSAO = '6'
+VERSAO = '7'
+CHECKOUT_DIARIO = 'https://pay.hotmart.com/M108820731E'
 CHECKOUT_PROPAGANDAS = 'https://pay.hotmart.com/N107954125K?off=ylgf9ln5&hotfeature=51'
 BAIRROS = ['Boa Viagem', 'Casa Amarela', 'Casa Forte', 'Parnamirim', 'Rosarinho', 'Encruzilhada',
            'Torre', 'Campo Grande', 'Imbiribeira', 'Afogados', 'Jardim São Paulo', 'Lagoa do Araçá']
@@ -354,6 +355,15 @@ def pagina_inicial():
         </div>
         <span class="btn">Conhecer o material</span>
       </a>
+      <a class="promo" href="/diario/" style="text-decoration:none;color:inherit;margin-top:16px">
+        <div class="mini" aria-hidden="true">{folha_exemplo()}</div>
+        <div class="t">
+          <span class="eyebrow" style="margin:0">Para quem cuida · Lançamento</span>
+          <h3>Diário da Pessoa Idosa</h3>
+          <p>Registro diário de rotina e cuidados para a família, os cuidadores e a equipe perceberem mudanças cedo.</p>
+        </div>
+        <span class="btn">Conhecer o diário</span>
+      </a>
     </div>
   </section>
 
@@ -535,8 +545,8 @@ def pagina_profissionais():
       <article class="card feature">
         <svg class="ico" aria-hidden="true"><use href="#i-diario"/></svg>
         <span class="tag">Material autoral · PDF</span>
-        <h3>Diário de acompanhamento da pessoa idosa</h3>
-        <p style="color:var(--tinta)">Registro diário para famílias, cuidadores formais e equipe multidisciplinar. Veja o que é, para quem é e como funciona.</p>
+        <h3>Diário da Pessoa Idosa</h3>
+        <p style="color:var(--tinta)">Registro diário de rotina e cuidados para famílias, cuidadores formais e equipe multidisciplinar. Lançamento por R$ 27,90.</p>
         <div class="actions"><a class="btn" href="/diario/">Conhecer o diário</a></div>
       </article>
       <article class="card">
@@ -572,39 +582,88 @@ def pagina_profissionais():
     salvar('/profissionais/', html)
 
 
-# ---------------------------------------------------------------- diário
+# ---------------------------------------------------------------- diário (página de vendas)
+def folha_exemplo():
+    linhas = [('Café da manhã', 'n'), ('Almoço', 'a'), ('Medicações', 'n'), ('Hidratação', 'a'),
+              ('Banho', 'n'), ('Urina', 'n'), ('Fezes', 'n'), ('Humor', 'n'), ('Sono', 'a')]
+    tr = ''.join(f'<tr><td>{n}</td><td><i{" class=" + chr(34) + "x" + chr(34) if v == "n" else ""}></i></td><td><i{" class=" + chr(34) + "x" + chr(34) if v == "a" else ""}></i></td></tr>' for n, v in linhas)
+    return f"""<div class="folha" role="img" aria-label="Exemplo da folha diária do Diário da Pessoa Idosa">
+          <div class="fh"><span><b>Folha diária</b><br><small>Diário da Pessoa Idosa</small></span><svg aria-hidden="true"><use href="#simbolo"/></svg></div>
+          <div class="dt"><span>Data: 12/03</span><span>Cuidador(a): Ana</span></div>
+          <table><thead><tr><th>Rotina</th><th>Normal</th><th>Alterado</th></tr></thead><tbody>{tr}</tbody></table>
+          <div class="obs">Observações</div>
+          <div class="ln hand">Comeu pouco no almoço. Bebeu menos água.</div>
+          <div class="ln hand">Acordou 2x à noite. Avisar a família.</div>
+          <div class="ln"></div>
+        </div>"""
+
+
+DIARIO_ITENS = ['Capa personalizável e guia "Como usar" completo',
+                'Ficha da Pessoa Idosa com contatos de emergência, plano de saúde e equipe',
+                'Cuidados fixos: medicações de uso contínuo anotadas uma única vez, SOS, agenda semanal e "Para cuidar com afeto"',
+                'Folha diária com marcação Normal/Alterado para refeições, sinais vitais, medicações, banho, hidratação, urina, fezes, humor, sono e atendimentos',
+                'Espaço amplo para observações e intercorrências',
+                'Quadro de alerta: quando avisar a família ou ligar para o SAMU 192',
+                'Versão A4 com 100 dias, versão A5 compacta e refis para imprimir sempre que precisar',
+                '<b style="color:var(--laranja-escuro);font-weight:500">Inclui:</b> guia "Como imprimir seu diário" em PDF']
+
+
 def pagina_diario():
-    espera = zap_txt('Oi, Joyce! Quero entrar na lista de espera do Diário de acompanhamento da pessoa idosa.')
-    corpo = f'''
+    itens = ''.join(f'<li>{k}</li>' for k in DIARIO_ITENS)
+    duvida = zap_txt('Oi, Joyce! Tenho uma dúvida sobre o Diário da Pessoa Idosa.')
+    produto = {"@context": "https://schema.org", "@type": "Product", "name": "Diário da Pessoa Idosa: registro diário de rotina e cuidados",
+               "description": "Diário para imprimir com folha diária, ficha da pessoa idosa, cuidados fixos e quadro de alerta, para famílias, cuidadores e terapeutas.",
+               "brand": {"@type": "Person", "name": "Joyce Pereira"},
+               "offers": {"@type": "Offer", "price": "27.90", "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": CHECKOUT_DIARIO}}
+    corpo = f"""
 <main class="page" id="diario">
   <div class="wrap">
-    <a class="back" href="/profissionais/" data-back>← Voltar</a>
-    <div class="page-hero">
-      <svg class="ico" aria-hidden="true"><use href="#i-diario"/></svg>
-      <span class="eyebrow">Material autoral · PDF</span>
-      <h1>Diário de acompanhamento da pessoa idosa</h1>
-      <p class="lead">Um caderno de registro diário para quem cuida anotar como foi o dia da pessoa idosa, de forma simples e sempre no mesmo formato.</p>
-    </div>
+    <a class="back" href="/materiais/" data-back>← Materiais</a>
+
+    <section class="prod" aria-labelledby="d1" style="margin-top:8px">
+      <div class="folha-wrap">{folha_exemplo()}</div>
+      <div class="txt">
+        <span class="eyebrow" style="margin:0">Novo material · PDF para imprimir</span>
+        <h1 id="d1" style="font-size:clamp(26px,3.4vw,36px);line-height:1.2">Diário da Pessoa Idosa: registro diário de rotina e cuidados</h1>
+        <p>Um registro simples que faz diferença no cuidado. A pessoa idosa nem sempre consegue contar como se sente, e quem convive todos os dias é quem primeiro percebe as pequenas mudanças. O diário transforma esse olhar atento em informação para a família, os médicos e os terapeutas.</p>
+        <div class="price"><s>R$ 57,00</s><b>R$ 27,90</b><span>Valor de lançamento · pagamento único</span></div>
+        <a class="btn" href="{CHECKOUT_DIARIO}" target="_blank" rel="noopener">Quero o Diário da Pessoa Idosa</a>
+        <span class="safe">Compra segura pela Hotmart. O download é liberado assim que o pagamento é confirmado.</span>
+      </div>
+    </section>
+
+    <h2 class="sec-h">Por que registrar o dia a dia</h2>
     <div class="diario-grid">
-      <div class="dbox"><h3>O que é</h3><p>Folhas de registro com campos prontos para sono, alimentação, hidratação, humor e comportamento, atividades, intercorrências e um espaço amplo para observações. As medicações fixas ficam numa página própria, para ninguém precisar copiar tudo todos os dias.</p></div>
-      <div class="dbox"><h3>Para quem é</h3><ul><li>Familiares que cuidam em casa</li><li>Cuidadores formais que se revezam em plantões</li><li>Terapeutas ocupacionais e outros profissionais que acompanham pessoas idosas</li></ul></div>
-      <div class="dbox"><h3>Como funciona</h3><ol><li>Imprima as folhas e deixe o diário num lugar fixo da casa.</li><li>Quem estiver cuidando preenche ao longo do dia ou no fim do turno.</li><li>Família e profissionais leem os registros antes das sessões e consultas.</li></ol></div>
+      <div class="dbox"><h3>Perceber mudanças cedo</h3><p>Alterações no sono, no intestino, na hidratação e no humor podem ser os primeiros sinais de infecção, desidratação ou piora cognitiva.</p></div>
+      <div class="dbox"><h3>Conversar melhor com a equipe</h3><p>Médicos e terapeutas decidem com registros reais, e não com lembranças do tipo "acho que foi semana passada".</p></div>
+      <div class="dbox"><h3>Cuidado sem lacunas</h3><p>Quem chega para o próximo plantão sabe exatamente como foi o dia, e o cuidado continua sem perder informação.</p></div>
     </div>
-    <div class="benefits">
-      <div><span class="num">PARA A FAMÍLIA</span><ul><li>Todos que cuidam ficam sabendo o que aconteceu, mesmo quando trocam de turno.</li><li>Fica mais fácil perceber mudanças pequenas no sono, no apetite ou no humor.</li><li>A família chega às consultas com informações concretas, sem depender da memória.</li></ul></div>
-      <div><span class="num">PARA A EQUIPE MULTIDISCIPLINAR</span><ul><li>Médico, TO, fisioterapeuta, fonoaudiólogo e nutricionista olham para o mesmo registro.</li><li>Ajuda a relacionar mudanças com medicações, rotina ou ambiente.</li><li>Dá base para ajustar o plano de cuidado com dados do dia a dia.</li></ul></div>
+
+    <div class="kit">
+      <div class="dbox"><h3>O que vem no diário</h3><ul>{itens}</ul></div>
+      <div class="dbox"><h3>Para quem é</h3><ul><li>Familiares que cuidam em casa</li><li>Cuidadores formais que se revezam em plantões</li><li>Terapeutas ocupacionais e outros profissionais que acompanham pessoas idosas</li></ul>
+        <h3 style="margin-top:14px">Feito por uma especialista</h3><p>Criado por Joyce Pereira, terapeuta ocupacional especialista em Gerontologia pela UNICAP. É o mesmo modelo que ela usa com as famílias que acompanha.</p></div>
     </div>
+
+    <h2 class="sec-h">Como imprimir</h2>
+    <ol class="steps">
+      <li>Escolha A4 (mais espaço para escrever) ou A5 (compacto, 2 páginas por folha A4).</li>
+      <li>Use papel A4 comum, impressão em tamanho real (100%), colorida ou em preto e branco.</li>
+      <li>No A5, imprima frente e verso virando pela borda curta, corte ao meio e junte as metades.</li>
+      <li>Encaderne em fichário, para acrescentar refis, ou em espiral na gráfica.</li>
+    </ol>
+
     <div class="diario-cta">
-      <!-- Quando o PDF estiver à venda, troque o link abaixo pelo link de compra e o texto por "Comprar o PDF". -->
-      <a class="btn" href="{espera}" target="_blank" rel="noopener">Entrar na lista de espera</a>
-      <span class="muted small">Aviso pelo WhatsApp assim que o PDF estiver disponível.</span>
+      <a class="btn" href="{CHECKOUT_DIARIO}" target="_blank" rel="noopener">Garantir o diário por R$ 27,90</a>
+      <span class="muted small">Dúvidas? <a href="{duvida}" target="_blank" rel="noopener" style="color:var(--laranja-escuro)">Fale comigo no WhatsApp</a>.</span>
     </div>
+    <p class="alerta-saude" style="margin-top:24px">Este material apoia a organização do cuidado e não substitui a avaliação e a orientação de profissionais de saúde.</p>
   </div>
 </main>
-'''
-    html = head('Diário de acompanhamento da pessoa idosa | Joyce Pereira TO',
-                'Diário de registro para cuidadores de pessoas idosas: sono, alimentação, humor, atividades e intercorrências num só lugar, para a família e a equipe.',
-                '/diario/') + nav() + corpo + fim()
+"""
+    html = head('Diário da Pessoa Idosa: registro diário de rotina e cuidados | Joyce Pereira TO',
+                'Diário para imprimir com folha diária, ficha da pessoa idosa, cuidados fixos e quadro de alerta. Ajuda famílias, cuidadores e terapeutas a perceber mudanças cedo. De R$ 57,00 por R$ 27,90.',
+                '/diario/', [produto]) + nav('/materiais/') + corpo + fim()
     salvar('/diario/', html)
 
 
@@ -727,8 +786,19 @@ def pagina_materiais():
       <div class="dbox"><h3>Feito por uma especialista</h3><p>Criado por Joyce Pereira, terapeuta ocupacional especialista em Gerontologia pela UNICAP, a partir da prática com pessoas idosas e suas famílias.</p></div>
     </div>
 
+    <section class="prod" aria-labelledby="p2" style="margin-top:44px">
+      <div class="folha-wrap">{folha_exemplo()}</div>
+      <div class="txt">
+        <span class="tag" style="font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--laranja-escuro)">Novo · PDF para imprimir</span>
+        <h2 id="p2">Diário da Pessoa Idosa: registro diário de rotina e cuidados</h2>
+        <p>Folha diária com marcação Normal/Alterado, ficha da pessoa idosa, cuidados fixos e quadro de alerta. Ajuda a família e a equipe a perceber mudanças cedo e a manter o cuidado sem lacunas entre um plantão e outro.</p>
+        <div class="price"><s>R$ 57,00</s><b>R$ 27,90</b><span>Valor de lançamento · pagamento único</span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="{CHECKOUT_DIARIO}" target="_blank" rel="noopener">Quero o diário</a><a class="btn ghost" href="/diario/">Ver detalhes</a></div>
+      </div>
+    </section>
+
     <div class="diario-cta">
-      <a class="btn" href="{CHECKOUT_PROPAGANDAS}" target="_blank" rel="noopener">Garantir o material por R$ 17,89</a>
+      <a class="btn" href="{CHECKOUT_PROPAGANDAS}" target="_blank" rel="noopener">Garantir as Propagandas por R$ 17,89</a>
       <span class="muted small">Dúvidas sobre o material? <a href="{zap_txt('Oi, Joyce! Tenho uma dúvida sobre o material Propagandas antigas.')}" target="_blank" rel="noopener" style="color:var(--laranja-escuro)">Fale comigo no WhatsApp</a>.</span>
     </div>
 
