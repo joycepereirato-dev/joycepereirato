@@ -598,3 +598,4 @@ footer small{font-size:13px}
 .chat.anim .msg:not(.show){display:none}
 .chat.anim .msg.show{animation:msgIn .4s ease}
 @keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.msg p a{color:var(--laranja-escuro);font-weight:500}
