@@ -213,3 +213,10 @@ footer small{font-size:13px}
 .slide-folha{height:100%;width:100%;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
 .slide-folha .folha{transform:rotate(-1.5deg) scale(.64);transform-origin:top center;margin-top:4px;flex:none;width:400px;max-width:none}
 @media (max-width:760px){.slide-folha .folha{transform:rotate(-1.5deg) scale(.48)}}
+
+/* instalar como app */
+.app-box{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:var(--branco);border:1px solid var(--linha);border-radius:16px;padding:14px 18px}
+.app-box>span{display:grid;gap:2px;font-size:14px;color:var(--texto)}
+.app-box b{font-weight:500;color:var(--tinta);font-size:15px}
+.app-box .btn{font-size:14px;padding:9px 18px}
+@media (display-mode: standalone){.app-box{display:none!important}}

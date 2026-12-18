@@ -19,7 +19,7 @@ ZAP = 'https://wa.link/lsv568'
 ZAP_PRO = 'https://wa.link/hanb0s'
 ZAP_NUM = 'https://wa.me/5581996695830?text='
 INSTA = 'https://www.instagram.com/joycepereirato/'
-VERSAO = '8'
+VERSAO = '9'
 CHECKOUT_DIARIO = 'https://pay.hotmart.com/M108820731E'
 CHECKOUT_PROPAGANDAS = 'https://pay.hotmart.com/N107954125K?off=ylgf9ln5&hotfeature=51'
 BAIRROS = ['Boa Viagem', 'Casa Amarela', 'Casa Forte', 'Parnamirim', 'Rosarinho', 'Encruzilhada',
@@ -102,6 +102,12 @@ def head(titulo, descricao, caminho, ld=None, tipo='website'):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap">
 <link rel="stylesheet" href="/assets/estilo.css?v={VERSAO}">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#F7F7F7">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Joyce Pereira">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 {lds}</head>
 <body>
 {SIMBOLOS}'''
@@ -155,6 +161,10 @@ def rodape():
         <li><a href="/conteudos/">Conteúdos</a></li>
         <li><a href="/diario/">Diário da Pessoa Idosa</a></li>
       </ul>
+    </div>
+    <div class="app-box" id="app-box" hidden>
+      <span><b>Tenha o site como app no celular</b><span id="app-dica">Acesso rápido, com o ícone na tela inicial.</span></span>
+      <button class="btn ghost" type="button" id="app-instalar">Instalar o app</button>
     </div>
     <div class="legal"><small class="muted">Joyce Pereira · Terapeuta ocupacional · Especialista em Gerontologia · CREFITO1: 19663-TO</small></div>
   </div>

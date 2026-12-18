@@ -147,3 +147,20 @@
   document.addEventListener('visibilitychange',function(){document.hidden?parar():play()});
   marca();play();
 })();
+
+/* App: registra o modo aplicativo e mostra o botão de instalar quando o celular permite */
+(function(){
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
+  var box=document.getElementById('app-box'),btn=document.getElementById('app-instalar'),dica=document.getElementById('app-dica');
+  if(!box)return;
+  var instalado=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+  if(instalado)return;
+  var pedido=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pedido=e;box.hidden=false});
+  btn.addEventListener('click',function(){
+    if(pedido){pedido.prompt();pedido.userChoice.then(function(){pedido=null;box.hidden=true})}
+  });
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+  if(ios){box.hidden=false;btn.hidden=true;dica.textContent='No Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início".'}
+  window.addEventListener('appinstalled',function(){box.hidden=true});
+})();

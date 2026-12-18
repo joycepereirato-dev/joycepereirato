@@ -1,0 +1,21 @@
+{
+  "name": "Joyce Pereira · Terapia Ocupacional",
+  "short_name": "Joyce Pereira",
+  "description": "Terapia ocupacional domiciliar para pessoas idosas em Recife, materiais e conteúdos para quem cuida.",
+  "lang": "pt-BR",
+  "start_url": "/?origem=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F7F7",
+  "theme_color": "#F7F7F7",
+  "icons": [
+    {"src": "/assets/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Agendar conversa", "url": "https://wa.link/lsv568"},
+    {"name": "Materiais para baixar", "url": "/materiais/"},
+    {"name": "Já sou paciente", "url": "/paciente/"}
+  ]
+}
